@@ -116,7 +116,7 @@ function render(d){
 }
 $("#go").onclick=async()=>{
  const note=$("#note").value.trim();if(note.length<40){$("#out").innerHTML='<p class="err">Please paste a visit note first, or pick a sample.</p>';return}
- const b=$("#go");b.disabled=true;b.innerHTML='<span class="spinner"></span> '+esc(T[lang].working);
+ $("#out").innerHTML='<div class="empty">'+esc(T[lang].working)+'</div>';$("#actions").hidden=true;last=null;const b=$("#go");b.disabled=true;b.innerHTML='<span class="spinner"></span> '+esc(T[lang].working);
  try{const res=await fetch("/api/explain",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({note,lang})});const d=await res.json();
   if(d.error){$("#out").innerHTML='<p class="err">'+esc(d.error)+"</p>";$("#actions").hidden=true}
   else if(d.refused){$("#out").innerHTML='<div class="ask"><h2>🙏 This tool explains clinic notes only</h2><p>'+esc(d.message)+"</p></div>";$("#actions").hidden=true}
